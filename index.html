@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>瀚可實業有限公司 — 人員應徵資料</title>
+<style>
+  :root {
+    --blue-900: #1e3a8a;
+    --blue-700: #1d4ed8;
+    --blue-100: #dbeafe;
+    --blue-50:  #eff6ff;
+    --green-800: #065f46;
+    --green-100: #d1fae5;
+    --red-700:  #b91c1c;
+    --red-100:  #fee2e2;
+    --amber-800: #78350f;
+    --amber-100: #fef3c7;
+    --gray-900: #111827;
+    --gray-700: #374151;
+    --gray-500: #6b7280;
+    --gray-300: #d1d5db;
+    --gray-100: #f3f4f6;
+    --gray-50:  #f9fafb;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: #f0f4f8;
+    color: var(--gray-900);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+  .page-wrap { max-width: 720px; margin: 0 auto; }
+  /* Header */
+  .form-header {
+    position: relative;
+    width: 100vw;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-left: 0;
+    background: #D9D9D9;
+    border-radius: 0;
+    overflow: hidden;
+    color: #1a1a1a;
+  }
+  .header-inner-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.75rem 2rem;
+  }
+  .header-logo-img {
+    display: block;
+    height: 80px;
+    width: auto;
+    flex-shrink: 0;
+  }
+  .header-divider {
+    width: 1px;
+    height: 70px;
+    background: rgba(0,0,0,.2);
+    flex-shrink: 0;
+  }
+  .header-text-block {
+    flex: 1;
+  }
+  .header-text-block h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: .04em;
+    margin: 0 0 .35rem;
+  }
+  .header-text-block p {
+    font-size: .8rem;
+    color: #444;
+    line-height: 1.65;
+    margin: 0;
+  }
+  .header-bottom-bar {
+    height: 3px;
+    background: #1a1a1a;
+  }
+  /* Cards */
+  .card {
+    background: #fff;
+    border: 1px solid var(--gray-300);
+    border-top: none;
+    padding: 1.5rem 2rem;
+  }
+  .card:last-of-type { border-radius: 0 0 var(--radius) var(--radius); }
+  .card:first-of-type { border-top: 1px solid var(--gray-300); border-radius: 0; }
+  .section-title {
+    font-size: .7rem; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--blue-700);
+    border-bottom: 2px solid var(--blue-100);
+    padding-bottom: 6px; margin-bottom: 1.25rem;
+  }
+  /* Notice boxes */
+  .notice {
+    border-radius: 8px; padding: .85rem 1rem;
+    font-size: .82rem; line-height: 1.7; margin-bottom: 1.25rem;
+  }
+  .notice.blue   { background: var(--blue-50);   border: 1px solid #93c5fd; color: var(--blue-900); }
+  .notice.green  { background: var(--green-100); border: 1px solid #6ee7b7; color: var(--green-800); }
+  .notice.amber  { background: var(--amber-100); border: 1px solid #fcd34d; color: var(--amber-800); }
+  /* Field */
+  .field { margin-bottom: 1.25rem; }
+  .field:last-child { margin-bottom: 0; }
+  label.field-label {
+    display: block; font-size: .875rem; font-weight: 600;
+    color: var(--gray-700); margin-bottom: 6px;
+  }
+  label.field-label .req { color: var(--red-700); margin-left: 3px; }
+  .field-hint { font-size: .75rem; color: var(--gray-500); margin-bottom: 6px; line-height: 1.5; }
+  input[type="text"],
+  input[type="tel"],
+  textarea,
+  select {
+    width: 100%; border: 1px solid var(--gray-300); border-radius: 8px;
+    padding: .55rem .8rem; font-size: .9rem; font-family: inherit;
+    color: var(--gray-900); background: #fff;
+    transition: border .15s, box-shadow .15s;
+    outline: none;
+  }
+  input[type="text"]:focus,
+  input[type="tel"]:focus,
+  textarea:focus,
+  select:focus {
+    border-color: var(--blue-700);
+    box-shadow: 0 0 0 3px rgba(29,78,216,.15);
+  }
+  textarea { resize: vertical; min-height: 90px; }
+  /* Radio / Checkbox */
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .opt-label {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: .6rem .85rem;
+    border: 1px solid var(--gray-300); border-radius: 8px;
+    cursor: pointer; font-size: .875rem; line-height: 1.5;
+    transition: background .1s, border-color .1s;
+  }
+  .opt-label:hover { background: var(--blue-50); border-color: #93c5fd; }
+  .opt-label input { margin-top: 2px; accent-color: var(--blue-700); flex-shrink: 0; }
+  .opt-label input:checked + span { color: var(--blue-900); font-weight: 500; }
+  .opt-label:has(input:checked) { background: var(--blue-50); border-color: var(--blue-700); }
+  /* Two column */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 540px) {
+    .header-inner-wrap { flex-direction: column; align-items: flex-start; gap: .75rem; padding: 1.25rem; }
+    .header-divider { width: 40px; height: 1px; }
+    .header-logo-img { height: 56px; }
+    .two-col { grid-template-columns: 1fr; }
+  }
+  /* Submit area */
+  .submit-wrap { padding: 1.5rem 2rem; background: var(--gray-50); border: 1px solid var(--gray-300); border-top: none; border-radius: 0 0 var(--radius) var(--radius); }
+  .btn-submit {
+    width: 100%; padding: .8rem;
+    background: var(--blue-900); color: #fff;
+    border: none; border-radius: 8px;
+    font-size: 1rem; font-weight: 600; font-family: inherit;
+    cursor: pointer; letter-spacing: .03em;
+    transition: background .15s, transform .1s;
+  }
+  .btn-submit:hover   { background: var(--blue-700); }
+  .btn-submit:active  { transform: scale(.99); }
+  .btn-submit:disabled { background: var(--gray-500); cursor: not-allowed; }
+  .submit-note { font-size: .75rem; color: var(--gray-500); text-align: center; margin-top: .65rem; line-height: 1.5; }
+  /* Success / Error */
+  #result-msg {
+    display: none; border-radius: 8px;
+    padding: 1rem 1.25rem; margin-top: 1rem;
+    font-size: .875rem; line-height: 1.6;
+  }
+  #result-msg.success { background: var(--green-100); border: 1px solid #6ee7b7; color: var(--green-800); }
+  #result-msg.error   { background: var(--red-100);   border: 1px solid #fca5a5; color: var(--red-700); }
+  /* Progress bar */
+  .progress-wrap { height: 4px; background: var(--gray-200,#e5e7eb); border-radius: 0; }
+  .progress-bar  { height: 4px; background: var(--blue-700); width: 0; transition: width .3s; }
+  /* Divider */
+  hr { border: none; border-top: 1px solid var(--gray-100); margin: 1.25rem 0; }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+  <div class="form-header">
+    <div class="header-inner-wrap">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASQAAABkCAIAAACgtNpjAAAvo0lEQVR42u19d1QUV/v/zM72XXaXpYjSLKixgUbsEmtsgCWaVz0av8aGxhLLiSYmKmI0xyTW2EtssUQsFEVipVjAqChKs4EURfrusn125/fH88ucfReZnW1Gfff5gwPs7Myde+/NPk+5aEFBAeIiF7nI+cRwTYGLXORiNhe5yMVsLnKRi1zM5iIXuZjNRS5yMZuLXOQiF7M5yEUuZnORi1zkYjYXuehdJaZrClxkkYh/iOIaFEVRFIVf3v4wCIJATeg9Zjaj0Ug90f9fSzIYtr2nwWCgcxmGYTYvktFodN746b8CiqIMhr3WBM1n2fM6ZuvOZDLZbDaLxSCWAY5P3t9oNBqNRr1er9frDQYDbH3739R0GCiKslgsNpvNZDLJO5PDQFHUaDTiOI7juE6ngymyfwbeNrMRBCEUCplMpsVtpFKpdDpdta/HYDDEYjE5cRTDUCgUtnEahmESicSiYFYqlXq93rblEYvFdPaWRqPRaDR27k+RSERH7qjVahuWg5RNKIryeDwOh0MQRG1t7fPnz8vKyl68eFFTU1NfX69SqVAU5XK5fD5fKpV6eXl5e3t3a9bM09NTIpEwmUytVqvRaAwGg41cB8NgMBh8Pp/D4eh0uoqKipcvX5aVlZWWltbV1cEwWCyWUCgUCATNmjXz9/fv2rSpr6+vWCw2Go3khdQU2ttJKHUiMkEQbDb70KFDz58/xzCsMf3AYDAMBsOoUaO6deumUqievxuCwWCxWJSWlo7du0phcWuQqGQqqiDcGoY3sJwKVRLSCBJMXlqilNFIsJXJajZVMIGBcRkotqkAElTSz2gk6g5RcRgpIhCGhc4aKMUilkuMoJSCjWoaK4sQaDRpx4EcWJoLAAkgqAaGBDqSSQZsGaBBaXWiswZBVDIAAAAAAElFTkSuQmCC" alt="HANCO Industrial Co., Ltd." class="header-logo-img">
+      <div class="header-divider"></div>
+      <div class="header-text-block">
+        <h1>人員應徵資晙表</h1>
+        <p>此份問卷僅甸敼朰次招叟評估，发作鄨內容均屬實，本人願接受不經預告終止勞動契約之處分。<br>来份問卷僅用途，請據實填寫。<br>目前本公司招募現場施工人員，感謝您的填寫！</p>
+      </div>
+    </div>
+    <div class="header-bottom-bar"></div>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+  <form id="recruitForm" novalidate>
+    <!-- Section 1: Consent -->
+    <div class="card">
+      <div class="section-title">個人資料蒐集同意聲明</div>
+      <div class="notice blue">
+        本人聲明本表所填寫之各項內容均屬實，如有虛偽不實，本人願接受不經預告終止勞動契約之處分。<br><br>
+        本人同意授權瀚可實業有限公司蒐集、處理、利用本人應徵相關個人資料，用於本次招募評估及聘僱後之人事管理，<strong>保存期限至聘僱關係終止後 5 年</strong>，屆期將予刪除。<br><br>
+        本人得向公司申請查詢、閱覽、更正、刪除個人資料。
+      </div>
+      <div class="field">
+        <label class="field-label">您的同意意見<span class="req">*</span></label>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="consent" value="同意" required><span>本人已閱讀並同意上述聲明。</span></label>
+          <label class="opt-label"><input type="radio" name="consent" value="不同意"><span>本人不同意（應徵流程將無法繼續）。</span></label>
+        </div>
+        <div class="field-hint" style="margin-top:6px;">不同意者提交後將不進入招募流程，資料將不予保存。</div>
+      </div>
+    </div>
+    <!-- Section 2: Basic Info -->
+    <div class="card" id="section-main">
+      <div class="section-title">基本資料</div>
+      <div class="two-col">
+        <div class="field">
+          <label class="field-label" for="name">姓名<span class="req">*</span></label>
+          <input type="text" id="name" name="name" placeholder="請輸入真實姓名" required>
+        </div>
+        <div class="field">
+          <label class="field-label" for="phone">連絡電話<span class="req">*</span></label>
+          <input type="tel" id="phone" name="phone" placeholder="09XX-XXX-XXX" required>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="address">目前居住地區<span class="req">*</span></label>
+        <input type="text" id="address" name="address" placeholder="例：台北市大安區" required>
+      </div>
+    </div>
+    <!-- Section 3: Work History -->
+    <div class="card">
+      <div class="section-title">學歷與工作經歷</div>
+      <div class="field">
+        <label class="field-label" for="education">個人背景與學歷<span class="req">*</span></label>
+        <textarea id="education" name="education" placeholder="請填寫最高學歷及相關背景" required></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label" for="workHistory">過往工作經驗<span class="req">*</span></label>
+        <textarea id="workHistory" name="workHistory" placeholder="請簡述主要工作經歷" required></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label" for="lastJob">前一份工作內容與離職原因<span class="req">*</span></label>
+        <textarea id="lastJob" name="lastJob" required></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label" for="skills">專長技能與工作態度<span class="req">*</span></label>
+        <textarea id="skills" name="skills" required></textarea>
+      </div>
+    </div>
+    <!-- Section 4: Job Skills -->
+    <div class="card">
+      <div class="section-title">工地相關技能</div>
+      <div class="field">
+        <label class="field-label">是否持有以下駕照？<span class="req">*</span></label>
+        <div class="options">
+          <label class="opt-label"><input type="checkbox" name="license" value="普通小型汽車駕照"><span>普通小型汽車駕照</span></label>
+          <label class="opt-label"><input type="checkbox" name="license" value="普通重型機車駕照"><span>普通重型機車駕照</span></label>
+          <label class="opt-label"><input type="checkbox" name="license" value="以上皆無"><span>以上皆無</span></label>
+        </div>
+      </div>
+      <hr>
+      <div class="field">
+        <label class="field-label">是否有工地工作經驗？<span class="req">*</span></label>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="siteExp" value="有" required><span>有</span></label>
+          <label class="opt-label"><input type="radio" name="siteExp" value="無"><span>無</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="siteDetail">如有工地經驗，請簡述參與項目、職責與年資<span class="req">*</span></label>
+        <div class="field-hint">無工地經驗者請填「無」</div>
+        <textarea id="siteDetail" name="siteDetail" required></textarea>
+      </div>
+      <hr>
+      <div class="two-col">
+        <div class="field">
+          <label class="field-label">是否能接受體力勞動？<span class="req">*</span></label>
+          <div class="options">
+            <label class="opt-label"><input type="radio" name="physical" value="是" required><span>是</span></label>
+            <label class="opt-label"><input type="radio" name="physical" value="否"><span>否</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">是否可搬運約 20 公斤物品至三樓？</label>
+          <div class="options">
+            <label class="opt-label"><input type="radio" name="carry20kg" value="是"><span>是</span></label>
+            <label class="opt-label"><input type="radio" name="carry20kg" value="否"><span>否</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label">是否擁有智慧型手機？<span class="req">*</span></label>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="smartphone" value="是" required><span>是（可安裝 App，並每日回報工作進度）</span></label>
+          <label class="opt-label"><input type="radio" name="smartphone" value="否"><span>否</span></label>
+        </div>
+      </div>
+    </div>
+    <!-- Section 5: Health -->
+    <div class="card">
+      <div class="section-title">健康聲明</div>
+      <div class="field">
+        <label class="field-label">是否患有懼高症？<span class="req">*</span></label>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="acrophobia" value="有" required><span>有</span></label>
+          <label class="opt-label"><input type="radio" name="acrophobia" value="無"><span>無</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label">是否有任何不適合從事高強度體力勞動的健康狀況？<span class="req">*</span></label>
+        <div class="options">
+          <label class="opt-label"><input type="radio" name="healthIssue" value="有" required><span>有（請於面試時告知本公司，以協助評估適合職務）</span></label>
+          <label class="opt-label"><input type="radio" name="healthIssue" value="無"><span>無</span></label>
+        </div>
+      </div>
+    </div>
+    <!-- Section 6: Labor Insurance Notice -->
+    <div class="card">
+      <div class="section-title">勞健保投保說明</div>
+      <div class="notice green">
+        <strong>本公司為全體員工辦理勞工保險及全民健康保險。</strong><br>
+        所有員工均依規定納保，如有問題歡迎於面試時洽詢人事人員。
+      </div>
+    </div>
+    <!-- Submit -->
+    <div class="submit-wrap">
+      <button type="submit" class="btn-submit" id="submitBtn">送出應徵資料</button>
+      <div class="submit-note">送出後資料將妥善保存，如有任何問題請聯絡本公司人事部門。</div>
+      <div id="result-msg"></div>
+    </div>
+  </form>
+</div>
+<script>
+  const GAS_URL = "https://script.google.com/macros/s/AKfycbznb4-I86aZADqrl-9_UzxlPbhvsMGPNnhVCVrVuCLMGnGQOdODQ-hTSLgysmtAIKLMcw/exec";
+
+  const form = document.getElementById("recruitForm");
+  const btn  = document.getElementById("submitBtn");
+  const msg  = document.getElementById("result-msg");
+  const bar  = document.getElementById("progressBar");
+
+  const allInputs = form.querySelectorAll("input, textarea, select");
+  allInputs.forEach(el => el.addEventListener("input", updateProgress));
+  allInputs.forEach(el => el.addEventListener("change", updateProgress));
+
+  function updateProgress() {
+    const required = form.querySelectorAll("[required]");
+    let filled = 0;
+    required.forEach(el => {
+      if (el.type === "radio") {
+        if (form.querySelector(`[name="${el.name}"]:checked`)) filled++;
+      } else if (el.value.trim()) filled++;
+    });
+    const names = new Set([...required].map(e => e.name));
+    bar.style.width = Math.round((filled / names.size) * 100) + "%";
+  }
+
+  form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+    msg.style.display = "none";
+
+    const consent = form.querySelector('[name="consent"]:checked');
+    if (!consent) { showMsg("error", "請選擇是否同意。"); return; }
+    if (consent.value === "不同意") { showMsg("error", "您選擇不同意，本次應徵流程無法繼續，感謝您的填寫。"); return; }
+
+    const requiredNames = new Set([...form.querySelectorAll("[required]")].map(e => e.name));
+    for (const name of requiredNames) {
+      const els = form.querySelectorAll(`[name="${name}"]`);
+      const first = els[0];
+      if (first.type === "radio") {
+        if (!form.querySelector(`[name="${name}"]:checked`)) {
+          showMsg("error", "請填寫或選擇所有必填項目（含標示 * 的欄位）。");
+          els[0].closest(".field")?.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+      } else {
+        if (!first.value.trim()) {
+          showMsg("error", "請填寫或選擇所有必填項目（含標示 * 的欄位）。");
+          first.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+      }
+    }
+
+    const data = {
+      timestamp:   new Date().toLocaleString("zh-TW", { timeZone: "Asia/Taipei" }),
+      consent:     form.querySelector('[name="consent"]:checked')?.value,
+      name:        form.name.value,
+      phone:       form.phone.value,
+      address:     form.address.value,
+      education:   form.education.value,
+      workHistory: form.workHistory.value,
+      lastJob:     form.lastJob.value,
+      skills:      form.skills.value,
+      license:     [...form.querySelectorAll('[name="license"]:checked')].map(e => e.value).join("、") || "未選",
+      siteExp:     form.querySelector('[name="siteExp"]:checked')?.value,
+      siteDetail:  form.siteDetail.value,
+      physical:    form.querySelector('[name="physical"]:checked')?.value,
+      carry20kg:   form.querySelector('[name="carry20kg"]:checked')?.value || "未選",
+      smartphone:  form.querySelector('[name="smartphone"]:checked')?.value,
+      acrophobia:  form.querySelector('[name="acrophobia"]:checked')?.value,
+      healthIssue: form.querySelector('[name="healthIssue"]:checked')?.value,
+    };
+
+    btn.disabled = true;
+    btn.textContent = "送出中…";
+
+    try {
+      await fetch(GAS_URL, {
+        method: "POST",
+        body: JSON.stringify(data),
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        mode: "no-cors"
+      });
+      bar.style.width = "100%";
+      showMsg("success", "✓ 資料已成功送出！感謝您的應徵，本公司人事部門將儘快與您聯繫。");
+      form.reset();
+      bar.style.width = "0";
+    } catch (err) {
+      showMsg("error", "送出失敗，請稍後再試或直接聯絡本公司。（錯誤：" + err.message + "）");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "送出應徵資料";
+    }
+  });
+
+  function showMsg(type, text) {
+    msg.className = type;
+    msg.textContent = text;
+    msg.style.display = "block";
+    msg.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+</script>
+</body>
+</html>
